@@ -1,0 +1,45 @@
+# Ambientes Virtuais
+.venv/
+venv/
+ENV/
+env/
+
+# Caches e arquivos temporários do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Variáveis de Ambiente e Credenciais (SEGURANÇA)
+.env
+.env.local
+.env.*.local
+*.json
+!package.json
+credentials*.json
+docs/google_credentials_guide.md
+
+# Dados e Saídas locais
+sample-data/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.csv
+*.xlsx
+
+# Logs
+*.log
+logs/
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker / OS
+.DS_Store
+Thumbs.db

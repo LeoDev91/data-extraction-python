@@ -1,99 +1,69 @@
-# 📊 Data Extraction Python
+# Data Extraction Python 🚀
 
-> Extração, limpeza e estruturação de dados de sistemas legados com Python — para PMEs que não conseguem aproveitar seus próprios dados.
-
----
-
-## 🔴 Problema
-
-Muitas pequenas empresas têm dados presos em:
-
-- Planilhas antigas e desorganizadas
-- Sistemas legados sem exportação adequada
-- PDFs, emails e formatos não estruturados
-- Bancos de dados sem padronização
-
-Sem acessar esses dados de forma organizada, não dá para tomar decisões com base em informação real.
+Projeto modular em Python para extração, tratamento e processamento de dados (Google Sheets, bancos de dados relacionais, etc.), totalmente voltado para facilidade de manutenção, resiliência e execução isolada via Docker.
 
 ---
 
-## ✅ Solução
+## ✨ Recursos e Diferenciais
 
-Scripts Python que:
-
-1. Conectam em diversas fontes (planilhas, bancos, APIs, PDFs)
-2. Extraem e limpam os dados
-3. Padronizam e estruturam em formato útil
-4. Exportam para Google Sheets, CSV, banco de dados ou dashboard
+- **Tratamento Inteligente de Colunas**: Identifica e renomeia automaticamente colunas duplicadas (ex: `e-mail`, `e-mail_1`) ou sem nome (`coluna_1`), eliminando a necessidade de ajustes manuais nas planilhas.
+- **Zero Código Hardcoded**: Todas as credenciais, IDs e caminhos de arquivo são configurados de forma segura através do `.env`.
+- **Conteinerização Moderna**: Preparado para execução via **Docker** e **Docker Compose V2**.
+- **Estrutura Limpa e Extensível**: Código organizado sob o diretório `src/` com suporte nativo a logs formatados.
 
 ---
 
-## 📊 Resultado esperado
+## 📁 Arquitetura do Repositório
 
-- Dados limpos, organizados e prontos para análise
-- Relatórios automáticos sem trabalho manual
-- Base para tomada de decisão com dados reais
-
----
-
-## 🛠️ Stack
-
-- **Python** — linguagem principal
-- **Pandas** — manipulação de dados
-- **SQLAlchemy** — conexão com bancos de dados
-- **PostgreSQL / Informix** — bancos suportados
-- **Google Sheets API** — exportação
-- **openpyxl / pdfplumber** — leitura de Excel e PDF
-
----
-
-## 📁 Estrutura do projeto
-
-```
+```text
 data-extraction-python/
-├── README.md
-├── scripts/
-│   ├── extract_sheets.py
-│   ├── extract_database.py
-│   ├── extract_pdf.py
-│   └── clean_and_export.py
-├── sample-data/
-├── assets/
-├── requirements.txt
-└── docs/
+├── docs/                 # Documentação técnica e guias de configuração
+│   ├── architecture.md   # Detalhes da arquitetura do projeto
+│   └── setup.md          # Passo a passo de instalação local/Docker
+├── src/                  # Código-fonte principal da aplicação
+│   ├── config.py         # Carregamento centralizado de configurações (.env)
+│   ├── extractors/       # Módulos de extração de dados (ex: sheets_extractor.py)
+│   └── utils/            # Utilitários gerais (logger, formatações)
+├── data/                 # Armazenamento de dados local (ignorado no Git)
+│   ├── raw/              # Arquivos e dados brutos
+│   └── processed/        # Dados limpos e exportados em CSV
+├── Dockerfile            # Imagem Docker da aplicação
+├── docker-compose.yml    # Orquestração de contêineres (App + PostgreSQL)
+└── LICENSE               # Licença de código aberto (MIT)
 ```
 
 ---
 
-## 🚀 Como usar
+## 🛠️ Como Executar
+
+### 1. Pré-requisitos e Configuração Inicial
+
+Copie o modelo de variáveis de ambiente e preencha suas configurações:
+```bash
+cp .env.example .env
+```
+
+Para conectar ao Google Sheets, insira seu `credentials.json` na raiz do projeto e atualize o `GOOGLE_SHEETS_ID` no `.env`.
+
+### 2. Executando com Docker (Recomendado)
 
 ```bash
-git clone https://github.com/LeoDev91/data-extraction-python
-cd data-extraction-python
-
-pip install -r requirements.txt
-
-# Configure suas credenciais em .env
-cp .env.example .env
-
-# Execute o script desejado
-python scripts/extract_sheets.py
+# Subir ambiente com Docker Compose
+docker compose up --build
 ```
 
----
+### 3. Executando Localmente (Python 3.12+)
 
-## 💼 Aplicação comercial
+```bash
+# Instalar dependências
+pip install -r requirements.txt
 
-Ideal para **empresas com dados históricos parados, contabilidades, logística e operações** que precisam consolidar informações de múltiplas fontes.
-
-**Quer uma versão personalizada para seu negócio?**
-
-- ✉️ lbcofre91@gmail.com
-- 💬 [WhatsApp](https://wa.me/5541992247130)
-- 🔗 [LinkedIn](https://www.linkedin.com/in/leonardocofre)
+# Rodar extrator do Google Sheets
+python -m src.extractors.sheets_extractor
+```
 
 ---
 
 ## 📄 Licença
 
-MIT License
+Este projeto está licenciado sob a Licença **MIT** - consulte o arquivo [LICENSE](LICENSE) para mais detalhes.

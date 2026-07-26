@@ -1,0 +1,27 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: data_extraction_app
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    command: python -m src.extractors.sheets_extractor
+
+  db:
+    image: postgres:16-alpine
+    container_name: data_extraction_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME:-data_extraction_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-postgres}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
